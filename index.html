@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Afrina Batrisyia ❤️</title>
+
+<style>
+
+/* =======================
+   BASE
+======================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background: radial-gradient(circle at top, #0a1633, #04060f);
+    color:white;
+}
+
+/* =======================
+   HEART RAIN (PINK GLITTER)
+======================= */
+
+.heart{
+    position:absolute;
+    top:-50px;
+    font-size:18px;
+    pointer-events:none;
+    z-index:1;
+
+    color:#ff4fd8;
+
+    text-shadow:
+        0 0 6px #ff4fd8,
+        0 0 12px #ff7be5,
+        0 0 20px #ffb3ef,
+        0 0 30px rgba(255,105,180,0.7);
+
+    animation:fall linear forwards, glow 1.3s infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-50px);opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(110vh);opacity:0;}
+}
+
+@keyframes glow{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.25);}
+    100%{transform:scale(1);}
+}
+
+/* =======================
+   SCREEN SYSTEM
+======================= */
+
+.screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    z-index:10;
+}
+
+.hidden{display:none !important;}
+
+.card{
+    width:90%;
+    max-width:700px;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:30px;
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    padding:12px 22px;
+    border:none;
+    border-radius:12px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+/* =======================
+   EMOJI
+======================= */
+
+#emoji{
+    font-size:140px;
+    animation:pulse 1.5s infinite;
+    cursor:pointer;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.12);}
+    100%{transform:scale(1);}
+}
+
+/* =======================
+   VIDEO CUTSCENE
+======================= */
+
+#cutscene{
+    position:absolute;
+    inset:0;
+    background:black;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:30;
+}
+
+#cutscene video{
+    height:100vh;
+    width:auto;
+    object-fit:contain;
+}
+
+/* =======================
+   POPUP
+======================= */
+
+#popup{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:50;
+}
+
+.popup-card{
+    width:90%;
+    max-width:420px;
+    background:#111827;
+    padding:25px;
+    border-radius:20px;
+}
+
+.popup-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.yes{background:#22c55e;}
+.no{background:#ef4444;}
+
+/* =======================
+   VIDEO STACK
+======================= */
+
+.videoBox{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:60;
+    background:rgba(0,0,0,0.6);
+}
+
+.videoBox video{
+    height:80vh;
+    width:auto;
+    max-width:90vw;
+    object-fit:contain;
+    border-radius:15px;
+}
+
+/* =======================
+   END SCREEN
+======================= */
+
+#endScreen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:70;
+}
+
+/* =======================
+   MUSIC
+======================= */
+
+audio{
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgmusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HEART RAIN -->
+<script>
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+
+    const hearts=["💗","💖","✨"];
+    h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*4)+"s";
+
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+}
+setInterval(createHeart,180);
+</script>
+
+<!-- INTRO -->
+<div class="screen" id="introScreen">
+    <div class="card">
+        <h1>Untuk Afrina Batrisyia ❤️</h1>
+        <p>Boleh baca kejap tak?</p>
+        <button onclick="toEmoji(); startMusic()">Teruskan</button>
+    </div>
+</div>
+
+<!-- EMOJI -->
+<div class="screen hidden" id="emojiScreen">
+    <div id="emoji" onclick="toMessage()">💌</div>
+</div>
+
+<!-- MESSAGE -->
+<div class="screen hidden" id="messageScreen">
+    <div class="card">
+        <p style="line-height:1.8;font-size:18px;">
+            Sayang...<br><br>
+            Baby nak mintak maaf, Tanak gaduh2 dah...<br>
+            maafkan baby ya, kesian dia dapat bf teruks macam baby ni...<br>
+            Sorry sebab reaction baby tu plus marah lagi,<br>
+            I love you sayang ❤️
+        </p>
+        <button onclick="playCutscene()">Teruskan</button>
+    </div>
+</div>
+
+<!-- VIDEO 1 -->
+<div id="cutscene">
+    <video id="video1" playsinline>
+        <source src="video1.mp4">
+    </video>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="hidden">
+    <div class="popup-card">
+        <h2>Will you forgive me or not?</h2>
+        <div class="popup-buttons">
+            <button class="yes" onclick="yes()">Yes</button>
+            <button class="no" onclick="no()">No</button>
+        </div>
+    </div>
+</div>
+
+<!-- VIDEO 2 -->
+<div id="video2Box" class="videoBox hidden">
+    <video id="video2" playsinline>
+        <source src="video2.mp4">
+    </video>
+</div>
+
+<!-- VIDEO 3 -->
+<div id="video3Box" class="videoBox hidden">
+    <video id="video3" playsinline>
+        <source src="video3.mp4">
+    </video>
+</div>
+
+<!-- END -->
+<div id="endScreen" class="screen hidden">
+    <div class="card">
+        <p style="font-size:18px;line-height:1.8;">
+            Okeyy itu je<br><br>
+            I love you sayang ❤️<br>
+            I'm sorry
+        </p>
+        <button onclick="finish()">Tamat</button>
+    </div>
+</div>
+
+<script>
+
+/* MUSIC */
+function startMusic(){
+    const m=document.getElementById("bgmusic");
+    m.play().catch(()=>{});
+}
+
+/* FLOW */
+function toEmoji(){
+    introScreen.classList.add("hidden");
+    emojiScreen.classList.remove("hidden");
+}
+
+function toMessage(){
+    emojiScreen.classList.add("hidden");
+    messageScreen.classList.remove("hidden");
+}
+
+function playCutscene(){
+    messageScreen.classList.add("hidden");
+    cutscene.style.display="flex";
+    document.getElementById("video1").play();
+}
+
+/* VIDEO 1 END */
+document.getElementById("video1").addEventListener("ended",()=>{
+    popup.classList.remove("hidden");
+});
+
+/* YES */
+function yes(){
+    popup.classList.add("hidden");
+    cutscene.style.display="none";
+
+    document.getElementById("bgmusic").pause();
+
+    video2Box.classList.remove("hidden");
+    document.getElementById("video2").play();
+}
+
+/* NO */
+function no(){}
+
+/* VIDEO 2 → 3 */
+document.getElementById("video2").addEventListener("ended",()=>{
+    video2Box.classList.add("hidden");
+    video3Box.classList.remove("hidden");
+    document.getElementById("video3").play();
+});
+
+/* VIDEO 3 END */
+document.getElementById("video3").addEventListener("ended",()=>{
+    video3Box.classList.add("hidden");
+    document.getElementById("bgmusic").play();
+    endScreen.classList.remove("hidden");
+});
+
+/* FINISH */
+function finish(){
+    endScreen.innerHTML=`
+        <div class="card">
+            <h2>💛 Done</h2>
+            <p>I love you sayang ❤️</p>
+            <p>I'm sorry</p>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
